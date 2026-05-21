@@ -1,0 +1,23 @@
+{
+  "_comment_modweck": "These three hooks are the 'invisible safety net' from the modweck-bundle. They run automatically on every Edit/Write/Stop event so you get formatted, linted, type-checked code without having to remember to ask for it. All hooks soft-fail: if pnpm/prettier/eslint/tsc isn't installed in a given project, the hook quietly does nothing instead of blocking your work.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": "command -v pnpm >/dev/null 2>&1 && pnpm prettier --write \"$FILE_PATH\" 2>/dev/null || command -v npx >/dev/null 2>&1 && npx --no -- prettier --write \"$FILE_PATH\" 2>/dev/null || true",
+        "description": "modweck: format edited files with Prettier (pnpm or npx, soft-fail)"
+      },
+      {
+        "matcher": "Write|Edit",
+        "command": "command -v pnpm >/dev/null 2>&1 && pnpm eslint --fix \"$FILE_PATH\" 2>/dev/null || command -v npx >/dev/null 2>&1 && npx --no -- eslint --fix \"$FILE_PATH\" 2>/dev/null || true",
+        "description": "modweck: lint edited files with ESLint (soft-fail if not installed)"
+      }
+    ],
+    "Stop": [
+      {
+        "command": "command -v pnpm >/dev/null 2>&1 && pnpm tsc --noEmit --pretty false 2>&1 | head -40 || true",
+        "description": "modweck: type-check the project at session end (soft-fail if no tsconfig)"
+      }
+    ]
+  }
+}

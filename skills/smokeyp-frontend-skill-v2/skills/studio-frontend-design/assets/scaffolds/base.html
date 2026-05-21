@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Frontend Scaffold</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="type.css" />
+  <link rel="stylesheet" href="motion.css" />
+  <style>
+    /* Page-local layout only. Tokens live in *.css; do not inline values. */
+    body { margin: 0; background: var(--color-canvas); color: var(--color-text); }
+
+    .page { max-width: 1280px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
+    .stack { display: flex; flex-direction: column; gap: var(--space-7); }
+    .row   { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+    .panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-2);
+      padding: var(--space-5);
+    }
+
+    /* Hero — editorial, not a centered-headline-plus-two-buttons template */
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-7); align-items: end; }
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero__eyebrow { color: var(--color-text-subtle); }
+    .hero__title   { margin: var(--space-3) 0 var(--space-5); }
+    .hero__meta    {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      padding: var(--space-5);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .hero__meta dt { color: var(--color-text-subtle); margin-bottom: var(--space-1); }
+    .hero__meta dd { margin: 0; }
+
+    /* Swatch grid — visual contract proof, lifts the brief out of bullets */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); }
+    .swatch { padding: var(--space-4); border-radius: var(--radius-2); border: 1px solid var(--color-border); }
+    .swatch__chip { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-1); margin-bottom: var(--space-3); border: 1px solid var(--color-border); }
+
+    /* Type specimen */
+    .specimen > * + * { margin-top: var(--space-3); }
+
+    /* State demo — every interactive element with all states visible */
+    .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      background: var(--color-action); color: var(--color-action-text);
+      border: 1px solid transparent;
+      border-radius: var(--radius-2);
+      font-weight: var(--fw-medium);
+      cursor: pointer;
+    }
+    .btn { composes: m-hover i-pressable; transition: background-color var(--dur-micro) var(--ease-standard), transform var(--dur-micro) var(--ease-standard); }
+    .btn:hover  { background: var(--color-action-hover); }
+    .btn:active { background: var(--color-action-active); transform: scale(0.98); }
+    .btn[disabled],
+    .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+    .btn--secondary { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
+    .btn--secondary:hover { background: var(--color-surface-raised); }
+
+    /* Numeric metric — dashboards use this constantly; ship it ready */
+    .metric { display: grid; gap: var(--space-2); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-2); }
+    .metric__label { font: var(--fw-medium) var(--text-xs) var(--font-ui); color: var(--color-text-muted); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+    .metric__value { font-size: var(--text-3xl); }
+    .metric__delta { font-size: var(--text-sm); color: var(--color-success); }
+    .metric__delta--down { color: var(--color-error); }
+  </style>
+</head>
+<body>
+  <main class="page stack">
+
+    <header class="hero">
+      <div>
+        <p class="t-eyebrow hero__eyebrow">Replace this with the named art direction</p>
+        <h1 class="t-display hero__title">Editorial hero, not a centered template.</h1>
+        <p class="t-prose">
+          A real first viewport signals the product, place, person, or task.
+          Replace this paragraph with copy that names what the product does
+          and who it's for — in the user's language, not in marketing fog.
+        </p>
+        <div class="row" style="margin-top: var(--space-5);">
+          <button class="btn">Primary action</button>
+          <button class="btn btn--secondary">Secondary</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <p class="t-eyebrow">Proof / evidence</p>
+        <h3 class="t-h3">Show the actual thing</h3>
+        <p>Real product imagery, a live data shape, a customer logo strip, or a
+          motion-loop preview belongs here — not a stock illustration.</p>
+      </aside>
+    </header>
+
+    <dl class="hero__meta">
+      <div><dt class="t-eyebrow">Audience</dt><dd>Replace with primary user</dd></div>
+      <div><dt class="t-eyebrow">Task</dt><dd>Replace with primary task</dd></div>
+      <div><dt class="t-eyebrow">Direction</dt><dd>Replace with one-phrase name</dd></div>
+    </dl>
+
+    <section class="stack">
+      <h2 class="t-h2">Palette — semantic roles, not decoration</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-action);"></div><p class="t-label">action</p></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-action-hover);"></div><p class="t-label">action / hover</p></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-success);"></div><p class="t-label">success</p></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-warning);"></div><p class="t-label">warning</p></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-error);"></div><p class="t-label">error</p></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-focus);"></div><p class="t-label">focus</p></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-surface-raised);"></div><p class="t-label">surface / raised</p></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--color-border-strong);"></div><p class="t-label">border / strong</p></div>
+      </div>
+    </section>
+
+    <section class="stack">
+      <h2 class="t-h2">Type specimen</h2>
+      <div class="specimen panel">
+        <p class="t-eyebrow">Display</p>
+        <p class="t-display">An editorial line.</p>
+        <p class="t-eyebrow">Heading</p>
+        <h2 class="t-h2">Mid-page heading carrying weight.</h2>
+        <p class="t-eyebrow">Body</p>
+        <p class="t-prose">Long-form body sits at 1.55 line-height with 65ch
+          max-width so paragraphs read without visual fatigue.</p>
+        <p class="t-eyebrow">Numeric</p>
+        <p><span class="t-num" style="font-size: var(--text-2xl);">1,284,032.50</span></p>
+        <p class="t-eyebrow">Code</p>
+        <p>Inline <code>const tokens = await load();</code> token reference.</p>
+      </div>
+    </section>
+
+    <section class="stack">
+      <h2 class="t-h2">State matrix — visible without color alone</h2>
+      <div class="states">
+        <button class="btn">Default</button>
+        <button class="btn" data-state="hover" style="background: var(--color-action-hover);">Hover</button>
+        <button class="btn" data-state="active" style="background: var(--color-action-active); transform: scale(0.98);">Active</button>
+        <button class="btn" disabled>Disabled</button>
+        <button class="btn btn--secondary">Secondary</button>
+        <button class="btn" style="opacity: 0.85;"><span aria-hidden="true">⟳</span> Loading</button>
+      </div>
+    </section>
+
+    <section class="stack">
+      <h2 class="t-h2">Numeric metrics — tabular alignment</h2>
+      <div class="states">
+        <div class="metric"><span class="metric__label">Active jobs</span><span class="metric__value t-num">142</span><span class="metric__delta">+8 today</span></div>
+        <div class="metric"><span class="metric__label">Pending review</span><span class="metric__value t-num">23</span><span class="metric__delta metric__delta--down">−4 today</span></div>
+        <div class="metric"><span class="metric__label">SLA breaches</span><span class="metric__value t-num">0</span><span class="metric__delta">0 this week</span></div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

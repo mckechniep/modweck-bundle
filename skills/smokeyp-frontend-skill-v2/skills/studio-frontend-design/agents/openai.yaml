@@ -1,0 +1,8 @@
+interface:
+  display_name: "Studio Frontend Design"
+  short_description: "Studio-grade frontend directions with runnable tokens, scaffolds, and self-critique"
+  brand_color: "#D97706"
+  default_prompt: "Use studio-frontend-design to create a named art direction with tokens and a runnable HTML scaffold."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,85 @@
+/* motion.css — motion vocabulary.
+ *
+ * Motion exists to clarify state, flow, and causality. Three rules:
+ *   1. Only animate compositor-friendly props: transform, opacity, filter,
+ *      clip-path. Never width, height, top, left, margin, padding.
+ *   2. Pair every animation with a reduced-motion fallback. The fallback
+ *      should still convey state change — usually an opacity dissolve.
+ *   3. Match duration to distance/significance. Hover micro = 120ms;
+ *      panel enter = 240ms; page transition = 380ms. Anything longer needs
+ *      a reason (loading reveal, choreography).
+ */
+
+:root {
+  /* Duration scale */
+  --dur-instant: 0ms;
+  --dur-micro:   120ms;
+  --dur-fast:    180ms;
+  --dur-normal:  240ms;
+  --dur-slow:    380ms;
+  --dur-deliberate: 600ms;
+
+  /* Easing — name by intent, not by curve numbers */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);     /* most UI motion */
+  --ease-emphasis: cubic-bezier(0.3, 0, 0, 1);     /* enter prominence */
+  --ease-exit:     cubic-bezier(0.4, 0, 1, 1);     /* leaving the screen */
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1); /* playful, sparingly */
+  --ease-linear:   linear;                          /* progress bars only */
+}
+
+/* Reusable transition presets */
+.m-hover    { transition: transform var(--dur-micro)  var(--ease-standard),
+                        background-color var(--dur-micro) var(--ease-standard),
+                        color var(--dur-micro) var(--ease-standard),
+                        border-color var(--dur-micro) var(--ease-standard); }
+.m-press    { transition: transform var(--dur-instant) var(--ease-standard); }
+.m-fade     { transition: opacity var(--dur-fast) var(--ease-standard); }
+.m-reveal   { transition: opacity var(--dur-normal) var(--ease-emphasis),
+                        transform var(--dur-normal) var(--ease-emphasis); }
+
+/* Enter animations — pair with .m-reveal class on the element being mounted */
+@keyframes m-rise {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes m-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes m-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.a-rise     { animation: m-rise     var(--dur-normal) var(--ease-emphasis) both; }
+.a-fade-in  { animation: m-fade-in  var(--dur-fast)   var(--ease-standard) both; }
+.a-scale-in { animation: m-scale-in var(--dur-normal) var(--ease-emphasis) both; }
+
+/* Interactive affordances */
+.i-pressable        { transform-origin: center; transition: transform var(--dur-micro) var(--ease-standard); }
+.i-pressable:active { transform: scale(0.97); }
+
+.i-hover-lift       { transition: transform var(--dur-fast) var(--ease-standard),
+                                  box-shadow var(--dur-fast) var(--ease-standard); }
+.i-hover-lift:hover { transform: translate3d(0, -2px, 0); box-shadow: var(--shadow-2); }
+
+/* Focus ring — never animate this away on focus-visible; users need to see it */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+/* Reduced-motion fallback — keep meaning, drop kinetic */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .a-rise, .a-scale-in { transform: none !important; }
+  .i-hover-lift:hover  { transform: none !important; }
+}

@@ -1,0 +1,104 @@
+/* tokens.css — starter design tokens for studio-frontend-design.
+ *
+ * Replace the OKLCH values with the art direction's actual palette. The
+ * structure (semantic roles, state variants, dual theme) stays. Never use
+ * raw hex in components; always reference these custom properties so the
+ * art direction can shift without rewriting markup.
+ *
+ * Convention: --color-<role>[-<modifier>], --space-<step>, --radius-<step>.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surface roles — backgrounds layered shallow → deep */
+  --color-canvas:        oklch(98% 0.005 240);
+  --color-surface:       oklch(100% 0 0);
+  --color-surface-raised:oklch(96% 0.008 240);
+  --color-surface-sunk:  oklch(93% 0.012 240);
+
+  /* Border / divider roles */
+  --color-border:        oklch(88% 0.012 240);
+  --color-border-strong: oklch(72% 0.018 240);
+
+  /* Text roles — hierarchy through contrast, not size alone */
+  --color-text:          oklch(18% 0.015 240);
+  --color-text-muted:    oklch(45% 0.012 240);
+  --color-text-subtle:   oklch(60% 0.010 240);
+  --color-text-inverse:  oklch(98% 0.005 240);
+
+  /* Action roles — keep distinct so primary/secondary read instantly */
+  --color-action:           oklch(58% 0.18 255);
+  --color-action-hover:     oklch(52% 0.20 255);
+  --color-action-active:    oklch(46% 0.21 255);
+  --color-action-text:      oklch(99% 0.005 255);
+  --color-action-secondary: oklch(35% 0.04 240);
+
+  /* State roles — semantic, not decorative */
+  --color-focus:   oklch(70% 0.18 235);
+  --color-success: oklch(60% 0.16 150);
+  --color-warning: oklch(72% 0.18 80);
+  --color-error:   oklch(58% 0.21 28);
+  --color-loading: oklch(70% 0.04 240);
+
+  /* Selection / current */
+  --color-selected-bg: oklch(94% 0.04 255);
+  --color-selected-fg: oklch(30% 0.18 255);
+
+  /* Spacing scale — geometric, not linear; six steps is enough */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --space-section: clamp(3rem, 2rem + 5vw, 8rem);
+
+  /* Radius — restrained; many studio directions use 0 or 2px on purpose */
+  --radius-1: 2px;
+  --radius-2: 6px;
+  --radius-3: 12px;
+  --radius-pill: 999px;
+
+  /* Shadow / elevation — earned, not decorative */
+  --shadow-1: 0 1px 0 oklch(0% 0 0 / 0.04), 0 1px 2px oklch(0% 0 0 / 0.06);
+  --shadow-2: 0 1px 0 oklch(0% 0 0 / 0.05), 0 6px 16px oklch(0% 0 0 / 0.08);
+  --shadow-focus: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-focus);
+
+  /* Z-index roles — name them so stacking never becomes a number guess */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-overlay: 1000;
+  --z-modal: 1100;
+  --z-toast: 1200;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-canvas:         oklch(14% 0.012 240);
+    --color-surface:        oklch(17% 0.014 240);
+    --color-surface-raised: oklch(21% 0.016 240);
+    --color-surface-sunk:   oklch(12% 0.010 240);
+    --color-border:         oklch(28% 0.018 240);
+    --color-border-strong:  oklch(45% 0.020 240);
+    --color-text:           oklch(96% 0.008 240);
+    --color-text-muted:     oklch(72% 0.012 240);
+    --color-text-subtle:    oklch(55% 0.010 240);
+    --color-text-inverse:   oklch(18% 0.015 240);
+    --color-action:         oklch(72% 0.18 255);
+    --color-action-hover:   oklch(78% 0.18 255);
+    --color-action-active:  oklch(64% 0.20 255);
+    --color-action-text:    oklch(14% 0.012 240);
+    --color-selected-bg:    oklch(28% 0.08 255);
+    --color-selected-fg:    oklch(92% 0.04 255);
+  }
+}
+
+/* Forced theme override — components can opt out of system preference */
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
